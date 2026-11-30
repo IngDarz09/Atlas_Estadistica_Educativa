@@ -1,6 +1,6 @@
 # 🗺️ Atlas de Planeación y Estadística Educativa 2026
 
-### Plataforma web de información geográfica, análisis estadístico y visualización territorial del sector educativo.
+### Plataforma web de información geográfica, análisis estadístico y visualización territorial de la Secretaría de Educación Pública del Gobierno del Estado de Puebla.
 
 Diseño cartográfico y desarrollo web: Ing. Diego Armando Rivera Zárate
 
@@ -34,7 +34,7 @@ A continuación se muestran algunas capturas de las principales secciones y func
 
 ## 📌 Descripción del proyecto
 
-El **Atlas de Estadística Educativa de Puebla** es una plataforma web interactiva desarrollada para facilitar la consulta, visualización, exploración y análisis de información estadística del sistema educativo en el estado de Puebla, México.
+El **Atlas de Planeación y Estadística Educativa 2026** es una plataforma web interactiva desarrollada para facilitar la consulta, visualización, exploración y análisis de información estadística del sistema educativo en el estado de Puebla, México.
 
 El proyecto integra herramientas de Sistemas de Información Geográfica (SIG), cartografía digital, visualización de datos y análisis estadístico territorial en un entorno web accesible, intuitivo y dinámico.
 
@@ -47,7 +47,7 @@ La plataforma permite explorar la organización territorial del estado, consulta
 ## 🎯 Objetivos
 
 - Facilitar el acceso y la consulta de información estadística educativa.
-- Representar geográficamente la organización territorial del estado de Puebla.
+- Representar geográficamente la organización territorial y educativa del estado de Puebla.
 - Integrar información estadística con unidades territoriales de análisis.
 - Identificar patrones de distribución y características del sistema educativo.
 - Facilitar la comparación de información entre diferentes territorios.
@@ -239,7 +239,7 @@ La arquitectura y el enfoque territorial del proyecto permiten considerar futura
 
 ## 🌐 Acceso al proyecto
 
-**Atlas de Estadística Educativa de Puebla**
+**Atlas de Planeación y Estadística Educativa 2026**
 
 [https://ingdarz09.github.io/Atlas_Estadistica_Educativa/](https://ingdarz09.github.io/Atlas_Estadistica_Educativa/)
 
@@ -257,11 +257,11 @@ El proyecto representa una aplicación práctica de tecnologías geoespaciales y
 
 ### Reconocimiento institucional y alcance de la autoría
 
-Se reconoce a la **Secretaría de Educación Pública del Estado de Puebla (SEP Puebla)** como fuente institucional de la información estadística educativa utilizada en el Atlas. Los datos estadísticos y la información institucional conservan su procedencia y titularidad correspondientes; su inclusión en esta plataforma no implica que sean propiedad del desarrollador.
+Se reconoce al **Departamento de Análisis de la Información** de la Dirección de Planeación y Estadística Educativa como fuente institucional de las cifras utilizadas en el Atlas. Los datos estadísticos y la información institucional conservan su procedencia y titularidad correspondientes; su inclusión en esta plataforma no implica que sean propiedad del desarrollador.
 
 Por otra parte, el desarrollo tecnológico y los elementos de elaboración propia de la plataforma —incluidos el diseño web, la estructura de navegación, la programación y personalización de funcionalidades, la integración cartográfica y la generación de los mapas disponibles para consulta y descarga— corresponden al trabajo realizado por el **Ing. Diego Armando Rivera Zárate**.
 
-Este reconocimiento distingue la fuente institucional de los datos de la labor técnica y creativa empleada para convertirlos en una herramienta digital de consulta y análisis. La mención de SEP Puebla tiene fines de reconocimiento de la procedencia de la información y no implica, por sí misma, una declaración de aval o respaldo institucional al desarrollo.
+Este reconocimiento distingue la fuente institucional de los datos de la labor técnica y creativa empleada para convertirlos en una herramienta digital de consulta y análisis. La mención del Departamento de Análisis de la Información tiene fines de reconocimiento de la procedencia de los datos estadísticos y no implica, por sí misma, una declaración de aval o respaldo institucional al desarrollo.
 
 
 ## 📄 Política de uso de la información
