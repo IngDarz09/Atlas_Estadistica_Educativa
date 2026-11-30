@@ -2,7 +2,8 @@
 
 ### Plataforma web de información geográfica, análisis estadístico y visualización territorial del sector educativo.
 
-Desarrollado por: Ing. Diego Armando Rivera Zárate
+Diseño cartográfico y desarrollo web: Ing. Diego Armando Rivera Zárate
+
 Puebla, México
 
 <p align="center">
@@ -67,7 +68,7 @@ La plataforma cuenta con un visor cartográfico que permite explorar la divisió
 Entre sus funcionalidades destacan:
 
 - Selección interactiva de polígonos territoriales.
-- Identificación y resaltado de territorios seleccionados.
+- Identificación y resaltado de territorios de interés.
 - Navegación y acercamiento automático al territorio seleccionado.
 - Visualización y ocultamiento de capas geográficas.
 - Exploración de la composición territorial mediante controles dinámicos.
@@ -231,7 +232,7 @@ La arquitectura y el enfoque territorial del proyecto permiten considerar futura
 - Incorporación de nuevos indicadores educativos.
 - Integración de información georreferenciada a nivel de centro de trabajo.
 - Desarrollo de análisis espaciales y territoriales más especializados.
-- Incorporación de indicadores de cobertura, abandono, reprobación y eficiencia terminal.
+- Incorporación de indicadores de cobertura, abandono, absorción, reprobación y eficiencia terminal.
 - Ampliación de herramientas de comparación y visualización estadística.
 - Desarrollo de nuevos módulos de inteligencia territorial.
 - Integración de información para el seguimiento de la planeación educativa.
@@ -250,15 +251,15 @@ La plataforma está disponible para consulta pública desde un navegador web, si
 
 El diseño, desarrollo e implementación tecnológica del Atlas fueron realizados por el autor como una solución digital para la consulta, visualización y análisis territorial de información educativa.
 
-La contribución técnica comprende la preparación e integración de la información geográfica, la generación de los mapas incluidos en el Centro de descargas cartográficas, el diseño y desarrollo de la interfaz web, la personalización del visor cartográfico, así como la programación de sus herramientas de navegación, consulta, visualización estadística y generación de reportes.
+La contribución técnica comprende la preparación e integración de la información geográfica, la generación de los mapas incluidos en el apartado de cartografía descargable, el diseño y desarrollo de la interfaz web, la personalización del visor cartográfico, así como la programación de sus herramientas de navegación, consulta, visualización estadística y generación de reportes.
 
 El proyecto representa una aplicación práctica de tecnologías geoespaciales y herramientas de desarrollo web para atender necesidades de información y análisis en el sector público.
 
 ### Reconocimiento institucional y alcance de la autoría
 
-Se reconoce al **Departamento de Análisis de la Información** de la Dirección de Planeación y Estadística Educativa como fuente institucional de la información utilizada en el Atlas. Los datos estadísticos y la información institucional conservan su procedencia y titularidad correspondientes; su inclusión en esta plataforma no implica que sean propiedad del desarrollador.
+Se reconoce a la **Secretaría de Educación Pública del Estado de Puebla (SEP Puebla)** como fuente institucional de la información estadística educativa utilizada en el Atlas. Los datos estadísticos y la información institucional conservan su procedencia y titularidad correspondientes; su inclusión en esta plataforma no implica que sean propiedad del desarrollador.
 
-Por otra parte, el desarrollo tecnológico y los elementos de elaboración propia de la plataforma —incluidos el diseño web, la estructura de navegación, la programación y personalización de funcionalidades, la integración cartográfica y la generación de los mapas disponibles para consulta y descarga— corresponden al trabajo realizado por **Ing. Diego Armando Rivera Zárate**.
+Por otra parte, el desarrollo tecnológico y los elementos de elaboración propia de la plataforma —incluidos el diseño web, la estructura de navegación, la programación y personalización de funcionalidades, la integración cartográfica y la generación de los mapas disponibles para consulta y descarga— corresponden al trabajo realizado por el **Ing. Diego Armando Rivera Zárate**.
 
 Este reconocimiento distingue la fuente institucional de los datos de la labor técnica y creativa empleada para convertirlos en una herramienta digital de consulta y análisis. La mención de SEP Puebla tiene fines de reconocimiento de la procedencia de la información y no implica, por sí misma, una declaración de aval o respaldo institucional al desarrollo.
 
