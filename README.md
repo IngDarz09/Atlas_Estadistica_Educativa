@@ -1,4 +1,4 @@
-# 🗺️ Atlas de Estadística Educativa de Puebla
+# 🗺️ Atlas de Planeación y Estadística Educativa 2026
 
 ### Plataforma web de información geográfica, análisis estadístico y visualización territorial del sector educativo.
 
