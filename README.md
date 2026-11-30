@@ -256,7 +256,7 @@ El proyecto representa una aplicación práctica de tecnologías geoespaciales y
 
 ### Reconocimiento institucional y alcance de la autoría
 
-Se reconoce a la **Secretaría de Educación Pública del Estado de Puebla (SEP Puebla)** como fuente institucional de la información estadística educativa utilizada en el Atlas. Los datos estadísticos y la información institucional conservan su procedencia y titularidad correspondientes; su inclusión en esta plataforma no implica que sean propiedad del desarrollador.
+Se reconoce al **Departamento de Análisis de la Información** de la Dirección de Planeación y Estadística Educativa como fuente institucional de la información utilizada en el Atlas. Los datos estadísticos y la información institucional conservan su procedencia y titularidad correspondientes; su inclusión en esta plataforma no implica que sean propiedad del desarrollador.
 
 Por otra parte, el desarrollo tecnológico y los elementos de elaboración propia de la plataforma —incluidos el diseño web, la estructura de navegación, la programación y personalización de funcionalidades, la integración cartográfica y la generación de los mapas disponibles para consulta y descarga— corresponden al trabajo realizado por **Ing. Diego Armando Rivera Zárate**.
 
