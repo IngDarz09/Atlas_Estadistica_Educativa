@@ -801,12 +801,10 @@
 #atlas-guia :focus-visible {outline: 2px solid #fff; outline-offset: 3px;}
 #atlas-guia .ag-sugerencias { margin: 0 0 18px; padding: 12px 15px; border: 1px solid #fff8; border-radius: 9px; }
 #atlas-guia .ag-sugerencias summary { cursor: pointer; font-weight: 800; }
-#atlas-guia .ag-sugerencias label { display: block; margin: 12px 0 6px; }
-#atlas-guia .ag-sugerencias textarea { width: 100%; box-sizing: border-box; padding: 9px; font: inherit; color: #262626; background: #fff; border-radius: 6px; resize: vertical; }
-#atlas-guia .ag-sugerencias textarea:focus-visible { outline-color: #fff; }
-#atlas-guia .ag-sugerencias button { margin-top: 8px; }
 #atlas-guia [role="status"] { margin: 6px 0 0; }
 #atlas-guia .ag-canales { font-size: 13px; }
+#atlas-guia .ag-enlace-formulario { display: inline-block; margin-top: 7px; padding: 6px 10px; color: #fff; border: 1px solid #fff; border-radius: 6px; font-weight: 800; text-decoration: none; }
+#atlas-guia .ag-enlace-formulario:hover { background: #fff; color: #872341; }
 #map .atlas-compartir-control { background: transparent; padding: 0; }
 @media screen and (max-width: 767px) and (orientation: portrait) {
     #map .leaflet-top.leaflet-left .leaflet-photon.leaflet-control-search {
@@ -6326,11 +6324,8 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     <p id="atlas-guia-intro">Explora la información educativa de Puebla, consulta sus territorios y descarga sus mapas.</p>
     <details class="ag-sugerencias">
         <summary>Ayúdanos a mejorar</summary>
-        <label for="ag-comentario">¿Qué querías hacer en el Atlas y qué se te dificultó?</label>
-        <textarea id="ag-comentario" rows="3" maxlength="1500"></textarea>
-        <p class="ag-canales">Puedes copiar tu comentario. El envío desde el Atlas aún no está habilitado.</p>
-        <button type="button" id="ag-copiar-sugerencia">Copiar comentario</button>
-        <p id="ag-sugerencia-estado" role="status"></p>
+        <p class="ag-canales">Cuéntanos cómo te fue al usar el Atlas. El formulario de Microsoft Forms abre en otra pestaña.</p>
+        <a class="ag-enlace-formulario" href="https://forms.cloud.microsoft/r/M3mjbC8pJG" target="_blank" rel="noopener noreferrer">Abrir formulario de sugerencias <span aria-hidden="true">↗</span></a>
     </details>
     <section class="ag-territorio" aria-labelledby="ag-territorio-titulo">
         <h3 id="ag-territorio-titulo">Primero, conoce el territorio</h3>
@@ -6467,25 +6462,6 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
         });
         observador.observe(columna, {childList: true});
     }
-    var comentario = document.getElementById('ag-comentario');
-    var sugerenciaEstado = document.getElementById('ag-sugerencia-estado');
-    document.getElementById('ag-copiar-sugerencia').addEventListener('click', async function () {
-        var texto = comentario.value.trim();
-        if (!texto) {
-            sugerenciaEstado.textContent = 'Escribe un comentario para copiarlo.';
-            comentario.focus();
-            return;
-        }
-        try {
-            await navigator.clipboard.writeText(texto);
-            sugerenciaEstado.textContent = 'Comentario copiado.';
-        } catch (error) {
-            comentario.focus();
-            comentario.select();
-            sugerenciaEstado.textContent = 'Seleccioné el comentario. Pulsa Ctrl+C o usa la opción Copiar.';
-        }
-    });
-
     var panel = document.getElementById('atlas-compartir');
     var enlace = document.getElementById('ac-enlace');
     var descripcion = document.getElementById('ac-descripcion');
