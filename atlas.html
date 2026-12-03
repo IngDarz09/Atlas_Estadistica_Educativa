@@ -1513,7 +1513,7 @@ body ul.photon-autocomplete li.photon-attribution {padding:7px 12px !important; 
             panel.appendChild(boton);
         }
 
-        function seleccionarPoligono(capa) {
+        function seleccionarPoligono(capa, ajustarVista = true) {
             var propiedades = capa.feature && capa.feature.properties || {};
             var esMunicipioMarcado = Boolean(
                 (propiedades.Municipio || propiedades.NOM_MUN) &&
@@ -1527,7 +1527,7 @@ body ul.photon-autocomplete li.photon-attribution {padding:7px 12px !important; 
             // Acercar la vista al seleccionar una macro o microrregión.
 
 if (
-    propiedades &&
+    ajustarVista && propiedades &&
     !propiedades.Municipio &&
     !propiedades.NOM_MUN &&
     (propiedades.id_macro || propiedades.id_micro) &&
@@ -6491,33 +6491,68 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     var descripcion = document.getElementById('ac-descripcion');
     var portada = enlace.value;
     var nombreConsulta = '';
-    function prepararConsulta() {
-        var capa = municipioSeleccionado;
-        var props = capa && capa.feature && capa.feature.properties;
-        var municipio = props && (props.Municipio || props.NOM_MUN);
-        var destino = new URL(portada);
-        nombreConsulta = municipio ? String(municipio) : '';
-        if (nombreConsulta) {
-            destino = new URL('atlas.html', portada);
-            destino.searchParams.set('municipio', claveMunicipioAtlas(capa));
+    function territorioParaCompartir(capa) {
+        if (!capa || !capa.feature) return null;
+        var props = capa.feature.properties;
+        if (props.Municipio || props.NOM_MUN) {
+            return {tipo: 'municipio', etiqueta: 'Municipio', nombre: nombreMunicipioAtlas(capa), clave: claveMunicipioAtlas(capa)};
         }
-        descripcion.textContent = nombreConsulta ? 'Municipio: ' + nombreConsulta : 'Enlace a la portada';
+        if (props.id_micro) {
+            return {tipo: 'micro', etiqueta: 'Microrregión', nombre: props['Microrregión'] || props.nom_micro, clave: String(Number(props.id_micro))};
+        }
+        if (props.id_macro) {
+            return {tipo: 'macro', etiqueta: 'Macrorregión', nombre: props['Macrorregión'] || props.nom_macro, clave: String(Number(props.id_macro))};
+        }
+        return null;
+    }
+
+    function prepararConsulta() {
+        var territorio = territorioParaCompartir(municipioSeleccionado);
+        var destino = new URL(portada);
+        nombreConsulta = territorio ? territorio.etiqueta + ': ' + territorio.nombre : '';
+        if (territorio) {
+            destino = new URL('atlas.html', portada);
+            destino.searchParams.set(territorio.tipo, territorio.clave);
+        }
+        descripcion.textContent = nombreConsulta || 'Enlace a la portada';
         enlace.value = destino.href;
     }
 
     function restaurarConsultaCompartida() {
-        var clave = new URLSearchParams(location.search).get('municipio');
-        if (!clave) return;
-        var capa = municipiosOriginalesAtlas.find(function (municipio) {
-            return claveMunicipioAtlas(municipio) === clave;
-        });
-        if (!capa) return;
-        if (!map.hasLayer(layer_DivisinMunicipal_43)) map.addLayer(layer_DivisinMunicipal_43);
-        var limites = capa.getBounds();
-        map.fitBounds(limites, {padding: [50, 50], animate: false});
-        seleccionarPoligono(capa);
-        mostrarFichaTerritorialAtlas(capa.getPopup().getContent());
-        document.getElementById('input-busqueda').value = nombreMunicipioAtlas(capa);
+        var parametros = new URLSearchParams(location.search);
+        var tipo = ['municipio', 'macro', 'micro'].find(function (opcion) { return parametros.has(opcion); });
+        if (!tipo) return;
+        var clave = parametros.get(tipo);
+        if (tipo === 'municipio') {
+            var municipio = municipiosOriginalesAtlas.find(function (capa) {
+                return claveMunicipioAtlas(capa) === clave;
+            });
+            if (!municipio) return;
+            if (!map.hasLayer(layer_DivisinMunicipal_43)) map.addLayer(layer_DivisinMunicipal_43);
+            map.fitBounds(municipio.getBounds(), {padding: [50, 50], animate: false});
+            seleccionarPoligono(municipio);
+            mostrarFichaTerritorialAtlas(municipio.getPopup().getContent());
+            document.getElementById('input-busqueda').value = nombreMunicipioAtlas(municipio);
+            return;
+        }
+        var grupos = tipo === 'micro' ? capasMicroAtlas() : bounds_group.getLayers();
+        for (var grupo of grupos) {
+            if (typeof grupo.getLayers !== 'function') continue;
+            var capa = grupo.getLayers().find(function (elemento) {
+                var territorio = territorioParaCompartir(elemento);
+                return territorio && territorio.tipo === tipo && territorio.clave === clave;
+            });
+            if (!capa) continue;
+            if (!map.hasLayer(grupo)) map.addLayer(grupo);
+            map.fitBounds(capa.getBounds(), {padding: [50, 50], maxZoom: 12, animate: false});
+            seleccionarPoligono(capa, false);
+            var ficha = capa.getPopup().getContent();
+            var props = capa.feature.properties;
+            if (tipo === 'macro') ficha += contenidoMicrorregiones(props.id_macro);
+            ficha += tipo === 'macro' ? contenidoMunicipiosAtlas(props.id_macro) : contenidoMunicipiosAtlas(props.id_micro, 'micro');
+            mostrarFichaTerritorialAtlas(ficha);
+            return;
+        }
     }
     document.addEventListener('DOMContentLoaded', function () { requestAnimationFrame(restaurarConsultaCompartida); }, {once: true});
     var estadoCompartir = document.getElementById('ac-estado');
