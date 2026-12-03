@@ -6507,7 +6507,8 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
         if (!map.hasLayer(layer_DivisinMunicipal_43)) map.addLayer(layer_DivisinMunicipal_43);
         var limites = capa.getBounds();
         map.fitBounds(limites, {padding: [50, 50], animate: false});
-        capa.fire('click', {latlng: limites.getCenter()});
+        seleccionarPoligono(capa);
+        mostrarFichaTerritorialAtlas(capa.getPopup().getContent());
         document.getElementById('input-busqueda').value = nombreMunicipioAtlas(capa);
     }
     document.addEventListener('DOMContentLoaded', function () { requestAnimationFrame(restaurarConsultaCompartida); }, {once: true});
