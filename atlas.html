@@ -808,6 +808,12 @@
 #atlas-guia [role="status"] { margin: 6px 0 0; }
 #atlas-guia .ag-canales { font-size: 13px; }
 #map .atlas-compartir-control { background: transparent; padding: 0; }
+@media screen and (max-width: 767px) and (orientation: portrait) {
+    #map .leaflet-top.leaflet-left .leaflet-photon.leaflet-control-search {
+        position: relative !important; top: auto !important; left: auto !important;
+        width: auto !important; margin: 10px 0 0 10px !important;
+    }
+}
 #map .atlas-compartir-control button {
     display: grid; place-items: center; box-sizing: border-box;
     width: 34px; height: 34px; padding: 0; border: 3px solid #fff;
@@ -819,6 +825,8 @@
 #atlas-compartir { position: fixed; inset: 0; margin: auto; box-sizing: border-box; width: min(470px, calc(100% - 28px)); max-height: calc(100dvh - 28px); padding: 20px; overflow: auto; color: #fff; background: #872341; border: 2px solid #fff; border-radius: 14px; box-shadow: 0 16px 48px #0006; font: 16px/1.4 Gilroy, Arial, sans-serif; }
 #atlas-compartir::backdrop { background: #12071080; }
 #atlas-compartir [hidden] { display: none !important; }
+#atlas-compartir #ac-nativo { display: none; }
+@media (hover: none) and (pointer: coarse) { #atlas-compartir #ac-nativo:not([hidden]) { display: inline-block; } }
 #atlas-compartir header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 #atlas-compartir h2 { margin: 0; font-size: 24px; color: #fff; }
 #atlas-compartir label { display: block; margin: 14px 0 5px; }
