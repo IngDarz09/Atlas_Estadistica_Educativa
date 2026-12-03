@@ -799,12 +799,8 @@
 #atlas-guia .ag-entendido {padding: 8px 18px; font-size: 14px; font-weight: 700;}
 #atlas-guia button:hover, #atlas-guia button:active {background: #872341; color: #fff;}
 #atlas-guia :focus-visible {outline: 2px solid #fff; outline-offset: 3px;}
-#atlas-guia .ag-sugerencias { margin: 0 0 18px; padding: 12px 15px; border: 1px solid #fff8; border-radius: 9px; }
-#atlas-guia .ag-sugerencias summary { cursor: pointer; font-weight: 800; }
 #atlas-guia [role="status"] { margin: 6px 0 0; }
-#atlas-guia .ag-canales { font-size: 13px; }
-#atlas-guia .ag-enlace-formulario { display: inline-block; margin-top: 7px; padding: 6px 10px; color: #fff; border: 1px solid #fff; border-radius: 6px; font-weight: 800; text-decoration: none; }
-#atlas-guia .ag-enlace-formulario:hover { background: #fff; color: #872341; }
+#atlas-guia a.ag-enlace-formulario:is(:hover, :focus-visible) { background-color: rgb(184, 139, 91); border-color: rgb(184, 139, 91); color: #24160c !important; }
 #map .atlas-compartir-control { background: transparent; padding: 0; }
 @media screen and (max-width: 767px) and (orientation: portrait) {
     #map .leaflet-top.leaflet-left .leaflet-photon.leaflet-control-search {
@@ -830,8 +826,8 @@
 #atlas-compartir label { display: block; margin: 14px 0 5px; }
 #atlas-compartir input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #81727a; border-radius: 6px; color: #262626; background: #fff; font: inherit; }
 #atlas-compartir .ac-acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-#atlas-compartir button { min-height: 38px; padding: 7px 12px; border: 1px solid rgb(184, 139, 91); border-radius: 8px; color: #24160c; background: rgb(184, 139, 91); font: inherit; font-weight: 800; cursor: pointer; }
-#atlas-compartir button:hover { filter: brightness(1.12); }
+#atlas-compartir button { min-height: 38px; padding: 7px 12px; border: 1px solid #fff; border-radius: 8px; color: #fff; background: #872341; font: inherit; font-weight: 800; cursor: pointer; }
+#atlas-compartir button:is(:hover, :focus-visible) { background-color: rgb(184, 139, 91); border-color: rgb(184, 139, 91); color: #24160c; }
 #atlas-compartir :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 #atlas-compartir #ac-cerrar { min-width: 38px; padding: 0; font-size: 23px; }
 #atlas-compartir #ac-estado { margin: 10px 0 0; }
@@ -853,6 +849,24 @@
     box-shadow: none !important;
 }
 #map .atlas-ayuda-control svg {display: block; pointer-events: none;}
+#map .atlas-ayuda-control .atlas-sugerencias {
+    position: relative; display: grid; place-items: center; width: 34px; height: 34px;
+    box-sizing: border-box; margin-top: 10px; border: 3px solid #fff;
+    border-radius: 8px; background: #872341; color: #fff;
+    box-shadow: 0 1px 5px #0005; text-decoration: none;
+}
+#map .atlas-ayuda-control .atlas-sugerencias:is(:hover, :focus-visible) {
+    background: rgb(184, 139, 91); color: #24160c;
+}
+#map .atlas-sugerencias::after {
+    content: attr(data-etiqueta); display: none; position: absolute; left: calc(100% + 9px); top: 50%;
+    transform: translateY(-50%); padding: 4px 8px; border-radius: 5px; background: #872341;
+    color: #fff; font-size: 12px; white-space: nowrap; pointer-events: none;
+}
+#map .atlas-sugerencias:is(:hover, :focus-visible)::after { display: block; }
+#map .atlas-ayuda-control .atlas-sugerencias:focus-visible {
+    outline: 2px solid #872341; outline-offset: 2px;
+}
 @media (max-width: 600px) {
     #atlas-guia {padding: 18px; width: calc(100vw - 20px); max-height: 90dvh;}
     #atlas-guia h2 {font-size: 23px;}
@@ -6322,11 +6336,6 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
         <button type="button" class="ag-cerrar" aria-label="Cerrar guía" title="Cerrar guía">×</button>
     </div>
     <p id="atlas-guia-intro">Explora la información educativa de Puebla, consulta sus territorios y descarga sus mapas.</p>
-    <details class="ag-sugerencias">
-        <summary>Ayúdanos a mejorar</summary>
-        <p class="ag-canales">Cuéntanos cómo te fue al usar el Atlas. El formulario de Microsoft Forms abre en otra pestaña.</p>
-        <a class="ag-enlace-formulario" href="https://forms.cloud.microsoft/r/M3mjbC8pJG" target="_blank" rel="noopener noreferrer">Abrir formulario de sugerencias <span aria-hidden="true">↗</span></a>
-    </details>
     <section class="ag-territorio" aria-labelledby="ag-territorio-titulo">
         <h3 id="ag-territorio-titulo">Primero, conoce el territorio</h3>
         <p>El Atlas permite consultar <strong>7 Macrorregiones, 31 Microrregiones y 217 Municipios</strong>. Las macrorregiones y microrregiones agrupan territorios para la planeación; algunos municipios abarcan más de una microrregión.</p>
@@ -6430,12 +6439,20 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
             var contenedor = L.DomUtil.create('div', 'atlas-ayuda-control');
             boton = document.createElement('button');
             boton.type = 'button';
-            boton.title = 'Ayuda y sugerencias';
-            boton.setAttribute('aria-label', 'Ayuda y sugerencias');
+            boton.title = 'Ayuda';
+            boton.setAttribute('aria-label', 'Ayuda');
             boton.setAttribute('aria-haspopup', 'dialog');
             boton.setAttribute('aria-controls', 'atlas-guia');
             boton.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5"/><path d="M12 16.5h.01"/></svg>';
-            contenedor.appendChild(boton);
+            var sugerencias = document.createElement('a');
+            sugerencias.className = 'atlas-sugerencias';
+            sugerencias.href = 'https://forms.cloud.microsoft/r/M3mjbC8pJG';
+            sugerencias.target = '_blank';
+            sugerencias.rel = 'noopener noreferrer';
+            sugerencias.dataset.etiqueta = 'Ayúdanos a mejorar';
+            sugerencias.setAttribute('aria-label', 'Ayúdanos a mejorar (abre otra pestaña)');
+            sugerencias.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-5 3V8.5A4.5 4.5 0 0 1 7.5 4h6a7.5 7.5 0 0 1 7.5 7.5Z"/><path d="M8 10h8m-8 4h5"/></svg>';
+            contenedor.append(boton, sugerencias);
             L.DomEvent.disableClickPropagation(contenedor);
             L.DomEvent.disableScrollPropagation(contenedor);
             boton.addEventListener('click', function () {
