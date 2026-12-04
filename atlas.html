@@ -1408,6 +1408,28 @@ body ul.photon-autocomplete li.photon-attribution {padding:7px 12px !important; 
 #atlas-confirmar-sugerencias #as-titulo:focus { outline: none; }
 #atlas-confirmar-sugerencias .as-cerrar { flex: 0 0 34px; padding: 0; font-size: 21px; }
 </style>
+<style>
+#atlas-analisis .ae-footer button[data-action="pdf"] {
+    background: #fff;
+    border-color: #872341;
+    color: #000;
+}
+#atlas-analisis .ae-footer button[data-view][aria-pressed="false"]:not(:disabled):hover,
+#atlas-analisis .ae-footer button:not([data-view]):not(:disabled):hover {
+    background: rgb(184, 139, 91);
+    border-color: rgb(184, 139, 91);
+    color: #24160c;
+}
+#atlas-analisis .ae-footer button[data-action="pdf"]:not(:disabled):hover { color: #000; }
+#atlas-analisis .ae-footer button.ae-action:focus {
+    outline: none;
+    box-shadow: none;
+}
+#atlas-analisis .ae-footer button.ae-action:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+</style>
 </head>
   <body>
     
