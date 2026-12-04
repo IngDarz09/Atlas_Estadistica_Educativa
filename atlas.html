@@ -604,8 +604,7 @@
     font-weight: 700;
     cursor: pointer;
 }
-#panel-informacion .atlas-alternar-micros:hover,
-#panel-informacion .atlas-alternar-micros:active {background: #872341; color: #fff;}
+#panel-informacion .atlas-alternar-micros:is(:hover, :focus-visible, :active) {background-color: rgb(184, 139, 91); border-color: rgb(184, 139, 91); color: #24160c;}
 #panel-informacion .atlas-alternar-micros:focus-visible {outline: 2px solid #fff; outline-offset: 2px;}
 #panel-informacion .atlas-composicion-regional ul {list-style: none; padding-left: 0;}
 #panel-informacion .atlas-composicion-regional label {display: flex; align-items: flex-start; gap: 8px; cursor: pointer; padding: 3px 0;}
@@ -625,8 +624,7 @@
     padding: 8px 10px; border: 1px solid #fff; border-radius: 5px;
     background: #872341; color: #fff; font: inherit; font-weight: 700; cursor: pointer;
 }
-#panel-informacion .atlas-alternar-municipios:hover,
-#panel-informacion .atlas-alternar-municipios:active {background: #872341; color: #fff;}
+#panel-informacion .atlas-alternar-municipios:is(:hover, :focus-visible, :active) {background-color: rgb(184, 139, 91); border-color: rgb(184, 139, 91); color: #24160c;}
 #panel-informacion .atlas-composicion-municipal summary:focus-visible,
 #panel-informacion .atlas-alternar-municipios:focus-visible {outline: 2px solid #fff; outline-offset: 2px;}
 #panel-informacion .atlas-composicion-municipal ul {
@@ -826,7 +824,7 @@
 #atlas-compartir label { display: block; margin: 14px 0 5px; }
 #atlas-compartir input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #81727a; border-radius: 6px; color: #262626; background: #fff; font: inherit; }
 #atlas-compartir .ac-acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-#atlas-compartir button { min-height: 38px; padding: 7px 12px; border: 1px solid #fff; border-radius: 8px; color: #fff; background: #872341; font: inherit; font-weight: 800; cursor: pointer; }
+#atlas-compartir button { min-height: 34px; padding: 5px 10px; border: 1px solid #fff; border-radius: 8px; color: #fff; background: #872341; font: inherit; font-weight: 800; cursor: pointer; }
 #atlas-compartir button:is(:hover, :focus-visible) { background-color: rgb(184, 139, 91); border-color: rgb(184, 139, 91); color: #24160c; }
 #atlas-compartir :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 #atlas-compartir #ac-cerrar { min-width: 38px; padding: 0; font-size: 23px; }
@@ -834,6 +832,7 @@
 #atlas-compartir #ac-estado:empty { margin: 0; }
 #atlas-compartir #ac-qr { margin-top: 12px; text-align: center; }
 #panel-informacion .atlas-descargar-territorio { margin-top: 10px; padding: 6px 10px; background: #872341; color: #fff; border: 1px solid #fff; border-radius: 6px; cursor: pointer; font: inherit; }
+#panel-informacion button.atlas-descargar-territorio:is(:hover, :focus-visible) { background-color: rgb(184, 139, 91); border-color: rgb(184, 139, 91); color: #24160c; }
 #atlas-compartir #ac-qr svg { display: block; width: min(210px,100%); height: auto; margin: auto; }
 #map .atlas-ayuda-control {background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important;}
 #map .atlas-ayuda-control button {
@@ -855,15 +854,9 @@
     border-radius: 8px; background: #872341; color: #fff;
     box-shadow: 0 1px 5px #0005; text-decoration: none;
 }
-#map .atlas-ayuda-control .atlas-sugerencias:is(:hover, :focus-visible) {
+#map .atlas-ayuda-control .atlas-sugerencias:hover {
     background: rgb(184, 139, 91); color: #24160c;
 }
-#map .atlas-sugerencias::after {
-    content: attr(data-etiqueta); display: none; position: absolute; left: calc(100% + 9px); top: 50%;
-    transform: translateY(-50%); padding: 4px 8px; border-radius: 5px; background: #872341;
-    color: #fff; font-size: 12px; white-space: nowrap; pointer-events: none;
-}
-#map .atlas-sugerencias:is(:hover, :focus-visible)::after { display: block; }
 #map .atlas-ayuda-control .atlas-sugerencias:focus-visible {
     outline: 2px solid #872341; outline-offset: 2px;
 }
@@ -1375,6 +1368,45 @@ body ul.photon-autocomplete li.photon-attribution {padding:7px 12px !important; 
  #atlas-tematico {width:270px;height:250px;max-height:none;overflow:visible;}
  #atlas-tematico .at-select-list {max-height:220px;}
  #atlas-tematico :focus-visible {outline:none!important;outline-offset:0!important;box-shadow:none!important;}
+</style>
+<style>
+#atlas-guia button:is(.ag-cerrar, .ag-entendido):is(:hover, :focus-visible),
+#atlas-tematico button.at-close:is(:hover, :focus-visible),
+#atlas-descargas button.ad-cerrar:is(:hover, :focus-visible),
+#atlas-analisis button.ae-close:is(:hover, :focus-visible) {
+    background-color: rgb(184, 139, 91) !important;
+    border-color: rgb(184, 139, 91) !important;
+    color: #24160c !important;
+}
+</style>
+<style>
+#map .atlas-ayuda-control button.atlas-sugerencias { margin-top: 10px !important; }
+#atlas-confirmar-sugerencias {
+    position: fixed; inset: 0; margin: auto; box-sizing: border-box;
+    width: min(465px, calc(100% - 28px)); max-height: calc(100dvh - 28px);
+    overflow: auto; padding: clamp(12px, 3vw, 18px); color: #fff; background: #872341;
+    border: 2px solid #fff; border-radius: 14px; box-shadow: 0 16px 48px #0006;
+    font: 16px/1.4 Gilroy, Arial, sans-serif;
+}
+#atlas-confirmar-sugerencias::backdrop { background: #12071080; }
+#atlas-confirmar-sugerencias header { display: flex; align-items: start; gap: 9px; justify-content: space-between; }
+#atlas-confirmar-sugerencias h2 { margin: 0; color: #fff; font-size: 19px; line-height: 1.15; flex: 1; }
+#atlas-confirmar-sugerencias .as-icono { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 9px; background: #ffffff18; }
+#atlas-confirmar-sugerencias #as-descripcion { margin: 12px 0 14px; text-align: center; font-size: 15px; }
+#atlas-confirmar-sugerencias #as-descripcion span { display: block; }
+#atlas-confirmar-sugerencias form { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 0; }
+#atlas-confirmar-sugerencias form a:not(:hover, :focus-visible) { background: #ffffff12; }
+#atlas-confirmar-sugerencias button, #atlas-confirmar-sugerencias a {
+    box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 34px; padding: 5px 10px; border: 1px solid #fff; border-radius: 8px;
+    color: #fff; background: #872341; font: inherit; font-weight: 800; cursor: pointer; text-decoration: none;
+}
+#atlas-confirmar-sugerencias :is(button, a):hover {
+    background: rgb(184, 139, 91); border-color: rgb(184, 139, 91); color: #000 !important;
+}
+#atlas-confirmar-sugerencias :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#atlas-confirmar-sugerencias #as-titulo:focus { outline: none; }
+#atlas-confirmar-sugerencias .as-cerrar { flex: 0 0 34px; padding: 0; font-size: 21px; }
 </style>
 </head>
   <body>
@@ -1918,6 +1950,15 @@ function b64DecodeUnicode(str) {
     clearOnNewMeasurement: true
 });
 measureControl.addTo(map);
+// Reservar el paso del puntero para la etiqueta y abrir la herramienta al activarla.
+L.DomEvent.off(measureControl.getContainer(), 'mouseenter', measureControl._expand, measureControl);
+if (!L.Browser.touch) {
+    L.DomEvent.off(measureControl.$toggle, 'focus', measureControl._expand, measureControl);
+    L.DomEvent.on(measureControl.$toggle, 'click', function (evento) {
+        measureControl._expand();
+        if (evento.detail === 0) measureControl.getContainer().querySelector('.js-start').focus();
+    });
+}
 
         document.getElementsByClassName('leaflet-control-measure-toggle')[0].innerHTML = '';
         document.getElementsByClassName('leaflet-control-measure-toggle')[0].className += ' fas fa-ruler';
@@ -6094,7 +6135,7 @@ document.addEventListener('click', function (evento) {
     if (!(elemento instanceof Element)) return;
 
     /* Abrir o consultar la guía conserva el territorio seleccionado. */
-    if (elemento.closest('.atlas-ayuda-control, .atlas-compartir-control, #atlas-compartir, #atlas-descargas, .atlas-descargas-control, #atlas-guia, .atlas-analisis-control, #atlas-analisis, .atlas-tematico-control, #atlas-tematico')) return;
+    if (elemento.closest('.atlas-ayuda-control, .atlas-compartir-control, #atlas-compartir, #atlas-confirmar-sugerencias, #atlas-descargas, .atlas-descargas-control, #atlas-guia, .atlas-analisis-control, #atlas-analisis, .atlas-tematico-control, #atlas-tematico')) return;
 
     /* Consultar el panel conserva la selección actual. */
     if (elemento.closest('#panel-informacion')) return;
@@ -6444,13 +6485,17 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
             boton.setAttribute('aria-haspopup', 'dialog');
             boton.setAttribute('aria-controls', 'atlas-guia');
             boton.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5"/><path d="M12 16.5h.01"/></svg>';
-            var sugerencias = document.createElement('a');
+            var sugerencias = document.createElement('button');
             sugerencias.className = 'atlas-sugerencias';
-            sugerencias.href = 'https://forms.cloud.microsoft/r/M3mjbC8pJG';
-            sugerencias.target = '_blank';
-            sugerencias.rel = 'noopener noreferrer';
             sugerencias.dataset.etiqueta = 'Ayúdanos a mejorar';
-            sugerencias.setAttribute('aria-label', 'Ayúdanos a mejorar (abre otra pestaña)');
+            sugerencias.type = 'button';
+            sugerencias.setAttribute('aria-label', 'Ayúdanos a mejorar');
+            sugerencias.setAttribute('aria-haspopup', 'dialog');
+            sugerencias.setAttribute('aria-controls', 'atlas-confirmar-sugerencias');
+            sugerencias.addEventListener('click', function () {
+                var aviso = document.getElementById('atlas-confirmar-sugerencias');
+                if (!aviso.open) aviso.showModal();
+            });
             sugerencias.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-5 3V8.5A4.5 4.5 0 0 1 7.5 4h6a7.5 7.5 0 0 1 7.5 7.5Z"/><path d="M8 10h8m-8 4h5"/></svg>';
             contenedor.append(boton, sugerencias);
             L.DomEvent.disableClickPropagation(contenedor);
@@ -7790,5 +7835,109 @@ document.addEventListener('keydown', function (evento) {
 })();
 </script>
 
+<style>
+#map .leaflet-top.leaflet-left [data-atlas-herramienta]:hover,
+#map #gcd-button-control[data-atlas-herramienta]:hover {
+    background-color: rgb(184, 139, 91) !important;
+}
+#map .leaflet-top.leaflet-left [data-atlas-herramienta]:focus-visible { outline: 2px solid #872341; outline-offset: 2px; }
+.atlas-etiqueta-herramienta {
+    position: fixed; z-index: 3000; transform: translateY(-50%);
+    padding: 4px 8px; border-radius: 5px; background: #872341; color: #fff;
+    font: 12px/1.4 Gilroy, Arial, sans-serif; white-space: nowrap; pointer-events: none;
+}
+.atlas-etiqueta-herramienta[hidden] { display: none; }
+</style>
+<script>
+(function () {
+    var barra = document.querySelector('#map .leaflet-top.leaflet-left');
+    if (!barra) return;
+    var controles = [
+        ['.leaflet-control-zoom-in', 'Acercar'],
+        ['.leaflet-control-zoom-out', 'Alejar'],
+        ['.leaflet-control-locate a, .leaflet-control-locate button', 'Mi ubicación'],
+        ['.leaflet-control-measure-toggle', 'Medir distancia y superficie'],
+        ['#gcd-button-control', 'Buscar domicilio'],
+        ['.atlas-compartir-control button', 'Compartir consulta'],
+        ['.atlas-ayuda-control button', 'Ayuda'],
+        ['.atlas-sugerencias', 'Ayúdanos a mejorar'],
+        ['.atlas-tematico-toggle', 'Mapa temático'],
+        ['.atlas-descargas-control button', 'Descargar mapas'],
+        ['.atlas-analisis-control button', 'Análisis estadístico'],
+        ['.leaflet-control-home a, .leaflet-control-home button', 'Restablecer vista']
+    ];
+    var etiqueta = document.createElement('div');
+    etiqueta.className = 'atlas-etiqueta-herramienta';
+    etiqueta.setAttribute('aria-hidden', 'true');
+    etiqueta.hidden = true;
+    document.body.appendChild(etiqueta);
+    var activo;
+
+    // El foco restaurado por un diálogo conserva la navegación, sin simular el puntero.
+    var navegandoConTab = false;
+    document.addEventListener('keydown', function (evento) {
+        navegandoConTab = evento.key === 'Tab';
+        if (evento.key === 'Escape') ocultar();
+    }, true);
+    document.addEventListener('pointerdown', function () {
+        navegandoConTab = false;
+        ocultar();
+    }, true);
+
+    function preparar() {
+        controles.forEach(function (control) {
+            barra.querySelectorAll(control[0]).forEach(function (boton) {
+                boton.dataset.atlasHerramienta = control[1];
+                if (!boton.hasAttribute('aria-label')) boton.setAttribute('aria-label', control[1]);
+                boton.removeAttribute('title');
+            });
+        });
+    }
+    function ocultar() {
+        activo = null;
+        etiqueta.hidden = true;
+    }
+    function mostrar(evento) {
+        if (evento.pointerType === 'touch') return;
+        var boton = evento.target.closest('[data-atlas-herramienta]');
+        if (!boton || (evento.type === 'focusin' && (!navegandoConTab || !boton.matches(':focus-visible')))) return;
+        activo = boton;
+        var rect = boton.getBoundingClientRect();
+        etiqueta.textContent = boton.dataset.atlasHerramienta;
+        etiqueta.style.left = rect.right + 9 + 'px';
+        etiqueta.style.top = rect.top + rect.height / 2 + 'px';
+        etiqueta.hidden = false;
+    }
+    function alSalir(evento) {
+        if (activo && !activo.contains(evento.relatedTarget)) ocultar();
+    }
+    preparar();
+    new MutationObserver(preparar).observe(barra, {childList: true, subtree: true});
+    barra.addEventListener('pointerover', mostrar);
+    barra.addEventListener('pointerout', alSalir);
+    barra.addEventListener('focusin', mostrar);
+    barra.addEventListener('focusout', alSalir);
+    barra.addEventListener('click', ocultar, true);
+    window.addEventListener('resize', ocultar);
+})();
+</script>
+<dialog id="atlas-confirmar-sugerencias" aria-labelledby="as-titulo" aria-describedby="as-descripcion">
+    <header>
+        <span class="as-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6H6a3 3 0 0 0-3 3v3a3 3 0 0 0 3 3v3l4-3h4a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3Z"/><path d="M17 10h1a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-1v2l-3-2h-1M7 10h6m-6 2h4"/></svg></span>
+        <h2 id="as-titulo" tabindex="-1" autofocus>¿Quieres ayudarnos a mejorar el Atlas?</h2>
+        <button type="submit" form="as-acciones" class="as-cerrar" aria-label="Cerrar aviso">×</button>
+    </header>
+    <p id="as-descripcion"><span>Cuéntanos cómo te fue al usarlo</span><span>Tu opinión es muy importante</span></p>
+    <form id="as-acciones" method="dialog">
+        <button type="submit">En otro momento</button>
+        <a href="https://forms.cloud.microsoft/r/M3mjbC8pJG" target="_blank" rel="noopener noreferrer">Responder formulario <span aria-hidden="true">&nbsp;↗</span></a>
+    </form>
+</dialog>
+<script>
+(function () {
+    var aviso = document.getElementById('atlas-confirmar-sugerencias');
+    aviso.querySelector('a').addEventListener('click', function () { aviso.close(); });
+})();
+</script>
 </body>
 </html>
