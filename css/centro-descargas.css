@@ -291,3 +291,20 @@
 #map .atlas-descargas-control button {
     border-color: #ffffff !important;
 }
+
+/* Categoría activa y respuesta temporal al puntero. */
+#atlas-descargas .ad-categorias button[aria-pressed="false"]:hover {
+    background-color: #b88b5b;
+    border-color: #b88b5b;
+    color: #24160c;
+}
+#atlas-descargas .ad-acciones :is(.ad-abrir, .ad-descargar):hover {
+    background: #b88b5b !important;
+    border-color: #b88b5b !important;
+    color: #24160c !important;
+}
+#atlas-descargas :is(.ad-categorias button, .ad-acciones a):focus-visible {
+    outline: none;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
